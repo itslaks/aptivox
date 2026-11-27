@@ -1,5 +1,6 @@
 from contextlib import asynccontextmanager
-from fastapi import FastAPI
+import threading
+from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 from app.config import get_settings
 from app.database import Base, SessionLocal, engine
@@ -13,14 +14,29 @@ from app.seed import seed_database
 settings = get_settings()
 
 
+_db_init_lock = threading.Lock()
+_db_initialized = False
+
+
+def ensure_db_initialized() -> None:
+    global _db_initialized
+    if _db_initialized:
+        return
+    with _db_init_lock:
+        if _db_initialized:
+            return
+        Base.metadata.create_all(bind=engine)
+        db = SessionLocal()
+        try:
+            seed_database(db)
+        finally:
+            db.close()
+        _db_initialized = True
+
+
 @asynccontextmanager
 async def lifespan(_app: FastAPI):
-    Base.metadata.create_all(bind=engine)
-    db = SessionLocal()
-    try:
-        seed_database(db)
-    finally:
-        db.close()
+    ensure_db_initialized()
     yield
 
 
@@ -39,6 +55,12 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+
+@app.middleware("http")
+async def _init_db_on_first_request(request: Request, call_next):
+    ensure_db_initialized()
+    return await call_next(request)
 
 app.include_router(auth_router.router)
 app.include_router(sessions_router.router)

@@ -9,24 +9,27 @@ const nextConfig: NextConfig = {
     unoptimized: true,
   },
   async rewrites() {
-    const backendUrl =
-      process.env.NEXT_PUBLIC_BACKEND_URL || "http://localhost:8000";
+    const backendUrl = process.env.NEXT_PUBLIC_BACKEND_URL;
+    if (!backendUrl && process.env.VERCEL) {
+      return [];
+    }
+    const target = backendUrl || "http://localhost:8000";
     return [
       {
         source: "/api/:path*",
-        destination: `${backendUrl}/api/:path*`,
+        destination: `${target}/api/:path*`,
       },
       {
         source: "/health",
-        destination: `${backendUrl}/health`,
+        destination: `${target}/health`,
       },
       {
         source: "/docs",
-        destination: `${backendUrl}/docs`,
+        destination: `${target}/docs`,
       },
       {
         source: "/openapi.json",
-        destination: `${backendUrl}/openapi.json`,
+        destination: `${target}/openapi.json`,
       },
     ];
   },
