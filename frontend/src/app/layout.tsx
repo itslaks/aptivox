@@ -5,7 +5,7 @@ import { AppShell } from "@/components/appshell";
 import { CommandMenu } from "@/components/commandmenu";
 
 export const metadata: Metadata = {
-  title: "SkillTest | AI-Assisted Assessment Platform",
+  title: "Aptivox | AI-Assisted Assessment Platform",
   description:
     "Evaluate candidate prompting, reasoning, and debugging alongside AI assistants.",
 };

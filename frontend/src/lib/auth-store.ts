@@ -30,13 +30,15 @@ export const useAuthStore = create<AuthState>((set) => ({
   isAuthenticated: false,
   login: (user, token) => {
     if (typeof window !== "undefined") {
-      localStorage.setItem("skilltest_token", token);
-      localStorage.setItem("skilltest_user", JSON.stringify(user));
+      localStorage.setItem("aptivox_token", token);
+      localStorage.setItem("aptivox_user", JSON.stringify(user));
     }
     set({ user, token, isAuthenticated: true });
   },
   logout: () => {
     if (typeof window !== "undefined") {
+      localStorage.removeItem("aptivox_token");
+      localStorage.removeItem("aptivox_user");
       localStorage.removeItem("skilltest_token");
       localStorage.removeItem("skilltest_user");
     }
@@ -47,7 +49,7 @@ export const useAuthStore = create<AuthState>((set) => ({
       if (!state.user) return state;
       const updated = { ...state.user, ...partial };
       if (typeof window !== "undefined") {
-        localStorage.setItem("skilltest_user", JSON.stringify(updated));
+        localStorage.setItem("aptivox_user", JSON.stringify(updated));
       }
       return { user: updated };
     });
@@ -55,8 +57,10 @@ export const useAuthStore = create<AuthState>((set) => ({
   initialize: () => {
     if (typeof window === "undefined") return;
     try {
-      const storedToken = localStorage.getItem("skilltest_token");
-      const storedUser = localStorage.getItem("skilltest_user");
+      const storedToken =
+        localStorage.getItem("aptivox_token") || localStorage.getItem("skilltest_token");
+      const storedUser =
+        localStorage.getItem("aptivox_user") || localStorage.getItem("skilltest_user");
       if (storedToken && storedUser) {
         set({
           token: storedToken,

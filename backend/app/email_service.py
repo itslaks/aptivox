@@ -4,7 +4,7 @@ from email.mime.multipart import MIMEMultipart
 from email.mime.text import MIMEText
 from app.config import get_settings
 
-logger = logging.getLogger("skilltest.email")
+logger = logging.getLogger("aptivox.email")
 
 
 def send_email(to_email: str, subject: str, html_body: str, text_body: str = "") -> bool:
@@ -37,14 +37,14 @@ def send_email(to_email: str, subject: str, html_body: str, text_body: str = "")
 
 
 def send_verification_email(to_email: str, verify_url: str, role: str) -> bool:
-    subject = "Verify your SkillTest account"
+    subject = "Verify your Aptivox account"
     text_body = (
-        f"Your {role} account has been created on SkillTest.\n"
+        f"Your {role} account has been created on Aptivox.\n"
         f"Confirm your email address by visiting:\n{verify_url}\n"
     )
     html_body = f"""
     <div style="font-family: sans-serif; max-width: 520px; margin: 0 auto; color: #111318;">
-      <h2>Confirm your SkillTest email</h2>
+      <h2>Confirm your Aptivox email</h2>
       <p>Your {role} account is ready for email confirmation.</p>
       <p><a href="{verify_url}" style="display:inline-block;padding:10px 16px;background:#28b872;color:#05140c;text-decoration:none;border-radius:6px;font-weight:600;">Confirm Email</a></p>
       <p style="font-size:12px;color:#555;">Or copy this link: {verify_url}</p>
@@ -54,11 +54,11 @@ def send_verification_email(to_email: str, verify_url: str, role: str) -> bool:
 
 
 def send_otp_email(to_email: str, code: str) -> bool:
-    subject = f"Your SkillTest login code: {code}"
+    subject = f"Your Aptivox login code: {code}"
     text_body = f"Your 6-digit login code is: {code}\nIt expires in 10 minutes."
     html_body = f"""
     <div style="font-family: sans-serif; max-width: 480px; margin: 0 auto; color: #111318;">
-      <h2>Sign in to SkillTest</h2>
+      <h2>Sign in to Aptivox</h2>
       <p>Enter this 6-digit verification code to continue:</p>
       <div style="font-family: monospace; font-size: 28px; font-weight: 700; letter-spacing: 6px; padding: 12px 16px; background: #f4f5f7; border-radius: 6px; display: inline-block;">
         {code}
@@ -76,7 +76,7 @@ def send_scorecard_email(
     report: dict,
 ) -> bool:
     status_label = "PASSED" if report.get("passed") else "FAILED"
-    subject = f"SkillTest Report: {challenge_title} ({report['total_score']}/100 - {status_label})"
+    subject = f"Aptivox Report: {challenge_title} ({report['total_score']}/100 - {status_label})"
     tips_html = "".join(f"<li>{tip}</li>" for tip in report.get("personalized_tips", []))
     text_body = (
         f"Hi {candidate_name},\n\n"

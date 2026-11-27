@@ -6,6 +6,7 @@ import { useRouter, usePathname } from "next/navigation";
 import { useAuthStore } from "@/lib/auth-store";
 import { BlurhashAvatar } from "./blurhashavatar";
 import { SafeMenu } from "./safemenu";
+import { AptivoxLogo } from "./aptivox-logo";
 import {
   Code,
   ShieldCheck,
@@ -37,15 +38,16 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     <div className="min-h-screen flex flex-col bg-[#0B0C0F] text-[#F1F5F9]">
       <header className="sticky top-0 z-40 h-14 border-b border-[#1E222D] bg-[#0B0C0F]/90 backdrop-blur-md px-4 sm:px-6 flex items-center justify-between">
         <div className="flex items-center gap-6">
-          <Link href="/" className="flex items-center gap-2 group">
-            <div className="w-7 h-7 rounded-lg bg-[#28B872] flex items-center justify-center font-bold text-black text-sm group-hover:scale-105 transition-transform">
-              S
-            </div>
+          <Link href="/" className="flex items-center gap-2.5 group">
+            <AptivoxLogo
+              size={28}
+              className="group-hover:scale-105 transition-transform drop-shadow-[0_0_8px_rgba(20,184,166,0.35)]"
+            />
             <div className="flex items-baseline gap-1.5">
-              <span className="font-semibold text-base tracking-tight text-white">
-                SkillTest
+              <span className="font-bold text-base tracking-tight text-white">
+                Aptivox
               </span>
-              <span className="text-[10px] uppercase font-mono tracking-wider text-[#28B872] font-semibold">
+              <span className="text-[10px] uppercase font-mono tracking-wider text-emerald-400 font-semibold">
                 AI Assessor
               </span>
             </div>

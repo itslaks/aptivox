@@ -38,3 +38,37 @@ code, pre, .font-mono {
 ::-webkit-scrollbar-thumb:hover {
   background: #2D3342;
 }
+
+@keyframes aptivox-gradient-shift {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes aptivox-float-orb {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  33% {
+    transform: translate3d(24px, -18px, 0) scale(1.06);
+  }
+  66% {
+    transform: translate3d(-18px, 16px, 0) scale(0.96);
+  }
+}
+
+.animate-gradient-shift {
+  background-size: 200% 200%;
+  animation: aptivox-gradient-shift 6s ease infinite;
+}
+
+.animate-float-orb {
+  animation: aptivox-float-orb 12s ease-in-out infinite;
+}
+
+.animate-float-orb-delayed {
+  animation: aptivox-float-orb 15s ease-in-out infinite reverse;
+}

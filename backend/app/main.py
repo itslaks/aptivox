@@ -25,7 +25,7 @@ async def lifespan(_app: FastAPI):
 
 
 app = FastAPI(
-    title="SkillTest API",
+    title="Aptivox API",
     version="0.1.0",
     description="AI-Assisted Coding Assessment Platform Backend",
     lifespan=lifespan,

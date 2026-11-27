@@ -454,7 +454,7 @@ def export_reviewer_excel(
     buf = BytesIO()
     wb.save(buf)
     buf.seek(0)
-    filename = f"skilltest-results-{datetime.now(timezone.utc).strftime('%Y%m%d-%H%M')}.xlsx"
+    filename = f"aptivox-results-{datetime.now(timezone.utc).strftime('%Y%m%d-%H%M')}.xlsx"
     return StreamingResponse(
         buf,
         media_type="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",

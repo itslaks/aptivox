@@ -2,7 +2,7 @@ export const API_BASE = "";
 
 function getToken(): string | null {
   if (typeof window === "undefined") return null;
-  return localStorage.getItem("skilltest_token");
+  return localStorage.getItem("aptivox_token") || localStorage.getItem("skilltest_token");
 }
 
 async function request<T>(
