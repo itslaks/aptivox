@@ -21,6 +21,8 @@ db_url = _normalize_db_url(settings.DATABASE_URL)
 connect_args = {}
 if db_url.startswith("sqlite"):
     connect_args = {"check_same_thread": False}
+elif db_url.startswith("postgresql"):
+    connect_args = {"connect_timeout": 5}
 
 engine = create_engine(
     db_url,
