@@ -25,7 +25,7 @@ class Settings(BaseSettings):
     )
 
     # Admin bootstrap
-    ADMIN_EMAIL: str = "admin@example.com"
+    ADMIN_EMAIL: str = "pms.automated@gmail.com"
 
     # LLM
     LLM_PROVIDER: str = "gemini"

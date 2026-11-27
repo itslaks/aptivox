@@ -57,6 +57,19 @@ def register_candidate(payload: RegisterRequest, db: Session = Depends(get_db)):
     email = payload.email.strip().lower()
     existing = db.query(Profile).filter(Profile.email == email).first()
     if existing:
+        if not existing.verified:
+            verify_token = secrets.token_urlsafe(32)
+            existing.first_name = payload.first_name.strip()
+            existing.last_name = payload.last_name.strip()
+            existing.phone = payload.phone.strip()
+            existing.verify_token = verify_token
+            db.commit()
+            verify_url = f"{settings.APP_URL}/verify-email?token={verify_token}"
+            send_verification_email(email, verify_url, existing.role)
+            return {
+                "message": "Verification email re-sent. Check your inbox to confirm your address before signing in.",
+                "email": email,
+            }
         raise HTTPException(
             status_code=status.HTTP_409_CONFLICT,
             detail="An account with this email already exists. Please sign in.",
@@ -116,6 +129,7 @@ def register_candidate(payload: RegisterRequest, db: Session = Depends(get_db)):
 
 
 @router.get("/confirm-email")
+@router.get("/verify-email")
 def confirm_email(token: str, db: Session = Depends(get_db)):
     profile = db.query(Profile).filter(Profile.verify_token == token).first()
     if not profile:
@@ -124,7 +138,12 @@ def confirm_email(token: str, db: Session = Depends(get_db)):
     profile.verified = True
     profile.verify_token = None
     db.commit()
-    return {"confirmed": True, "email": profile.email, "role": profile.role}
+    return {
+        "confirmed": True,
+        "message": "Your email address has been verified successfully!",
+        "email": profile.email,
+        "role": profile.role,
+    }
 
 
 @router.post("/send-otp")

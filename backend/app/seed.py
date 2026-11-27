@@ -444,19 +444,26 @@ def seed_database(db: Session) -> None:
     # 1. Admin profile
     admin = db.query(Profile).filter(Profile.email == admin_email).first()
     if not admin:
-        admin = Profile(
-            id="usr-admin-1",
-            email=admin_email,
-            role="admin",
-            first_name="System",
-            last_name="Admin",
-            phone="+1-555-0100",
-            skills=["System Design", "Python", "Algorithms"],
-            onboarded=True,
-            verified=True,
-            active=True,
-        )
-        db.add(admin)
+        existing_admin_by_id = db.query(Profile).filter(Profile.id == "usr-admin-1").first()
+        if existing_admin_by_id:
+            existing_admin_by_id.email = admin_email
+            existing_admin_by_id.verified = True
+            existing_admin_by_id.active = True
+            admin = existing_admin_by_id
+        else:
+            admin = Profile(
+                id="usr-admin-1",
+                email=admin_email,
+                role="admin",
+                first_name="System",
+                last_name="Admin",
+                phone="+1-555-0100",
+                skills=["System Design", "Python", "Algorithms"],
+                onboarded=True,
+                verified=True,
+                active=True,
+            )
+            db.add(admin)
 
     # 2. Default Reviewer
     reviewer = db.query(Profile).filter(Profile.email == "reviewer@example.com").first()
