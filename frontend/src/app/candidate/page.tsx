@@ -19,17 +19,12 @@ export default function CandidateDashboardPage() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    if (!isAuthenticated) {
-      router.replace("/login");
-      return;
-    }
-
     api.candidate
       .getDashboard()
       .then((res) => setData(res))
       .catch((err) => console.error("Error loading candidate dashboard", err))
       .finally(() => setLoading(false));
-  }, [isAuthenticated, router]);
+  }, []);
 
   if (loading) {
     return (

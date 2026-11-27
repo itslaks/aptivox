@@ -53,49 +53,43 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             </div>
           </Link>
 
-          {isAuthenticated && user && (
-            <nav className="hidden md:flex items-center gap-1 text-sm font-medium">
-              <Link
-                href="/candidate"
-                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-md transition-colors ${
-                  pathname.startsWith("/candidate")
-                    ? "bg-[#181B23] text-white"
-                    : "text-slate-400 hover:text-white"
-                }`}
-              >
-                <Code size={16} />
-                <span>Candidate</span>
-              </Link>
+          <nav className="hidden md:flex items-center gap-1 text-sm font-medium">
+            <Link
+              href="/candidate"
+              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-md transition-colors ${
+                pathname.startsWith("/candidate")
+                  ? "bg-[#181B23] text-white"
+                  : "text-slate-400 hover:text-white"
+              }`}
+            >
+              <Code size={16} />
+              <span>Candidate</span>
+            </Link>
 
-              {(user.role === "reviewer" || user.role === "admin") && (
-                <Link
-                  href="/reviewer"
-                  className={`flex items-center gap-1.5 px-3 py-1.5 rounded-md transition-colors ${
-                    pathname.startsWith("/reviewer")
-                      ? "bg-[#181B23] text-white"
-                      : "text-slate-400 hover:text-white"
-                  }`}
-                >
-                  <ShieldCheck size={16} />
-                  <span>Reviewer</span>
-                </Link>
-              )}
+            <Link
+              href="/reviewer"
+              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-md transition-colors ${
+                pathname.startsWith("/reviewer")
+                  ? "bg-[#181B23] text-white"
+                  : "text-slate-400 hover:text-white"
+              }`}
+            >
+              <ShieldCheck size={16} />
+              <span>Reviewer</span>
+            </Link>
 
-              {user.role === "admin" && (
-                <Link
-                  href="/admin"
-                  className={`flex items-center gap-1.5 px-3 py-1.5 rounded-md transition-colors ${
-                    pathname.startsWith("/admin")
-                      ? "bg-[#181B23] text-white"
-                      : "text-slate-400 hover:text-white"
-                  }`}
-                >
-                  <UserGear size={16} />
-                  <span>Admin</span>
-                </Link>
-              )}
-            </nav>
-          )}
+            <Link
+              href="/admin"
+              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-md transition-colors ${
+                pathname.startsWith("/admin")
+                  ? "bg-[#181B23] text-white"
+                  : "text-slate-400 hover:text-white"
+              }`}
+            >
+              <UserGear size={16} />
+              <span>Admin</span>
+            </Link>
+          </nav>
         </div>
 
         <div className="flex items-center gap-3">

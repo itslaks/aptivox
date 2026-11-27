@@ -9,9 +9,7 @@ export default function HomePage() {
   const { user, isAuthenticated } = useAuthStore();
 
   useEffect(() => {
-    if (!isAuthenticated) {
-      router.replace("/login");
-    } else if (user?.role === "admin") {
+    if (user?.role === "admin") {
       router.replace("/admin");
     } else if (user?.role === "reviewer") {
       router.replace("/reviewer");

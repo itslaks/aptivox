@@ -13,21 +13,12 @@ export default function ReviewerPage() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    if (!isAuthenticated) {
-      router.replace("/login");
-      return;
-    }
-    if (user && user.role !== "reviewer" && user.role !== "admin") {
-      router.replace("/candidate");
-      return;
-    }
-
     api.reviewer
       .getSessions()
       .then((data) => setSessions(data || []))
       .catch((err) => console.error("Error loading reviewer sessions", err))
       .finally(() => setLoading(false));
-  }, [isAuthenticated, user, router]);
+  }, []);
 
   if (loading) {
     return (

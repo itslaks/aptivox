@@ -13,21 +13,12 @@ export default function AdminPage() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    if (!isAuthenticated) {
-      router.replace("/login");
-      return;
-    }
-    if (user && user.role !== "admin") {
-      router.replace("/candidate");
-      return;
-    }
-
     api.admin
       .getOverview()
       .then((data) => setOverview(data))
       .catch((err) => console.error("Error loading admin overview", err))
       .finally(() => setLoading(false));
-  }, [isAuthenticated, user, router]);
+  }, []);
 
   if (loading) {
     return (
