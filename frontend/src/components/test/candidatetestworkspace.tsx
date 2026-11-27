@@ -193,7 +193,7 @@ export function CandidateTestWorkspace({
                 theme="vs-dark"
                 language={language === "python" ? "python" : "javascript"}
                 value={code}
-                onChange={(val) => setCode(val || "")}
+                onChange={(val: string | undefined) => setCode(val || "")}
                 options={{
                   fontSize: 13,
                   fontFamily: "var(--font-jetbrains-mono, monospace)",
